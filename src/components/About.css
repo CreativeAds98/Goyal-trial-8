@@ -1,0 +1,229 @@
+/* ── About ── */
+.about {
+  padding: var(--space-3xl) 0;
+  overflow: hidden;
+}
+
+/* Intro */
+.about__intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-xl);
+  margin-bottom: var(--space-xl);
+  align-items: start;
+}
+
+.about__intro-right {
+  padding-top: 56px;
+}
+
+/* Mission/Vision grid */
+.about__mission-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: var(--space-md);
+  margin-bottom: var(--space-3xl);
+  align-items: stretch;
+}
+
+.about__mission-card {
+  border-radius: var(--radius-xl);
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.about__mission-card--primary {
+  background: var(--color-primary);
+}
+
+.about__mission-card--accent {
+  background: var(--color-secondary-container);
+}
+
+.about__mission-icon {
+  font-size: 40px;
+  margin-bottom: 24px;
+  color: var(--color-secondary-container);
+  display: block;
+}
+
+.about__mission-card--accent .about__mission-icon {
+  color: var(--color-primary);
+}
+
+/* Image block */
+.about__image-block {
+  position: relative;
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  min-height: 300px;
+}
+
+.about__image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.about__image-block:hover .about__image {
+  transform: scale(1.05);
+}
+
+.about__image-badge {
+  position: absolute;
+  bottom: 24px;
+  right: 24px;
+  background: var(--color-primary);
+  padding: 16px 24px;
+  border-radius: var(--radius-lg);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.about__image-year {
+  font-family: var(--font-headline);
+  font-size: 36px;
+  font-weight: 900;
+  color: #fff;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+/* Core Values */
+.about__values {
+  background: var(--color-surface-container-low);
+  padding: var(--space-3xl) 0;
+  margin-bottom: var(--space-3xl);
+}
+
+.about__values-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.about__value-card {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 36px 28px;
+  transition: var(--transition-base);
+  cursor: default;
+}
+
+.about__value-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-secondary-container);
+  box-shadow: 0 16px 48px rgba(0, 22, 35, 0.1);
+}
+
+.about__value-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-container);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-primary);
+  margin-bottom: 20px;
+  transition: var(--transition-fast);
+  font-size: 28px;
+}
+
+.about__value-card:hover .about__value-icon {
+  background: var(--color-secondary-container);
+}
+
+.about__value-title {
+  color: var(--color-primary);
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.about__value-desc {
+  color: var(--color-on-surface-variant);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* Leadership */
+.about__leadership {
+  padding-bottom: var(--space-3xl);
+}
+
+.about__leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: var(--space-md);
+}
+
+.about__leader-card {
+  background: var(--color-surface-container-lowest);
+  border: 1px solid var(--color-outline-variant);
+  border-radius: var(--radius-xl);
+  padding: 32px 24px;
+  text-align: center;
+  transition: var(--transition-base);
+}
+
+.about__leader-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--color-secondary-container);
+  box-shadow: 0 16px 48px rgba(0, 22, 35, 0.08);
+}
+
+.about__leader-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: var(--radius-full);
+  background: var(--color-primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 20px;
+  font-size: 24px;
+  border: 3px solid var(--color-secondary-container);
+}
+
+.about__leader-name {
+  color: var(--color-primary);
+  font-size: 20px;
+  margin-bottom: 6px;
+}
+
+.about__leader-title {
+  color: var(--color-secondary);
+  font-size: 11px;
+  display: block;
+  margin-bottom: 16px;
+}
+
+.about__leader-bio {
+  color: var(--color-on-surface-variant);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .about__intro { grid-template-columns: 1fr; gap: 24px; }
+  .about__intro-right { padding-top: 0; }
+  .about__mission-grid { grid-template-columns: 1fr 1fr; }
+  .about__image-block { grid-column: 1 / -1; min-height: 240px; }
+  .about__values-grid { grid-template-columns: repeat(2, 1fr); }
+  .about__leadership-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 640px) {
+  .about { padding: var(--space-xl) 0; }
+  .about__mission-grid { grid-template-columns: 1fr; }
+  .about__values-grid { grid-template-columns: 1fr; }
+  .about__leadership-grid { grid-template-columns: 1fr; }
+  .about__mission-card { padding: 28px; }
+}

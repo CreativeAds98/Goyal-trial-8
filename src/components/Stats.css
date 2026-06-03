@@ -1,0 +1,198 @@
+/* ── Stats Section ── */
+.stats-section {
+  background: var(--color-surface-container-low);
+  padding: var(--space-3xl) 0;
+  overflow: hidden;
+}
+
+/* Associations bar */
+.associations-bar {
+  border-top: 1px solid var(--color-outline-variant);
+  border-bottom: 1px solid var(--color-outline-variant);
+  background: var(--color-surface-container-lowest);
+  padding: 16px 32px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  margin-bottom: var(--space-xl);
+}
+
+.associations-ticker {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.associations-ticker__track {
+  display: flex;
+  gap: 64px;
+  align-items: center;
+  animation: marquee 18s linear infinite;
+  width: max-content;
+}
+
+.associations-ticker__item {
+  font-family: var(--font-headline);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--color-primary);
+  opacity: 0.4;
+  transition: var(--transition-fast);
+  white-space: nowrap;
+  letter-spacing: -0.02em;
+}
+
+.associations-ticker__item:hover {
+  opacity: 1;
+  color: var(--color-secondary-fixed-dim);
+}
+
+/* Stats Grid (Bento) */
+.stats-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto auto;
+  gap: var(--space-md);
+}
+
+/* Small stats sub-grid */
+.stats-small-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+/* Base stat card */
+.stat-card {
+  border-radius: var(--radius-xl);
+  padding: 40px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-base);
+}
+
+.stat-card:hover {
+  transform: translateY(-4px);
+}
+
+/* Highlight */
+.stat-card--highlight {
+  background: var(--color-secondary-container);
+  grid-row: span 1;
+}
+
+.stat-card__content {
+  position: relative;
+  z-index: 2;
+}
+
+.stat-card__icon-bg {
+  position: absolute;
+  bottom: -20px;
+  right: -20px;
+  font-size: 160px;
+  color: var(--color-primary);
+  opacity: 0.08;
+  z-index: 1;
+  pointer-events: none;
+  line-height: 1;
+}
+
+.stat-card__label {
+  color: var(--color-secondary);
+  margin-bottom: 12px;
+  display: block;
+  font-size: 11px;
+}
+
+.stat-card__value--xl {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 5vw, 64px);
+  font-weight: 900;
+  color: var(--color-primary);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+}
+
+.stat-card__value--md {
+  font-family: var(--font-headline);
+  font-size: clamp(28px, 3.5vw, 40px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin-bottom: 8px;
+}
+
+.stat-card__sub {
+  color: var(--color-primary);
+  opacity: 0.7;
+  max-width: 260px;
+}
+
+/* Dark card */
+.stat-card--dark {
+  background: var(--color-primary);
+  color: #fff;
+}
+.stat-card--dark .stat-card__label { color: var(--color-secondary-container); }
+.stat-card--dark .stat-card__value--md { color: #fff; }
+.stat-card--dark .stat-card__icon-sm { color: var(--color-secondary-container); }
+
+/* Light card */
+.stat-card--light {
+  background: var(--color-surface-container-highest);
+  border: 1px solid var(--color-outline-variant);
+}
+.stat-card--light .stat-card__label { color: var(--color-on-surface-variant); }
+.stat-card--light .stat-card__value--md { color: var(--color-primary); }
+.stat-card--light .stat-card__icon-sm { color: rgba(0,22,35,0.3); }
+
+/* Small icon */
+.stat-card__icon-sm {
+  font-size: 36px;
+  margin-bottom: 16px;
+  display: block;
+}
+
+/* CTA card */
+.stat-card--cta {
+  grid-column: 1 / -1;
+  background: var(--color-tertiary-container);
+  padding: 48px;
+}
+
+.stat-card__cta-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+  position: relative;
+  z-index: 2;
+}
+
+.stat-card__cta-icon {
+  position: absolute;
+  right: 48px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 200px;
+  color: rgba(255,255,255,0.05);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .stats-grid { grid-template-columns: 1fr; }
+  .stats-small-grid { grid-template-columns: repeat(3, 1fr); }
+  .stat-card--cta { grid-column: 1; }
+  .stat-card__cta-content { flex-direction: column; align-items: flex-start; }
+  .stat-card__cta-icon { display: none; }
+}
+
+@media (max-width: 640px) {
+  .stats-small-grid { grid-template-columns: 1fr; }
+  .associations-bar { padding: 16px; }
+  .stat-card { padding: 28px; }
+}
